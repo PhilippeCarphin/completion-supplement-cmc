@@ -1,8 +1,8 @@
-completions=$(wildcard share/bash-completion/completions/_*)
 modulefile=share/modulefiles/completion-supplement-cmc
 PREFIX ?= $(HOME)/.local
 
 all: module
+completions=$(wildcard share/bash-completion/completions/*.bash)
 
 install:module
 	for comp in $(completions) ; do install -vD -m 644 $${comp} $(DESTDIR)$(PREFIX)/$${comp} ; done
