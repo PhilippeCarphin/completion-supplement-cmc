@@ -1,9 +1,12 @@
-modulefile=share/modulefiles/completion-supplement-cmc
 PREFIX ?= $(HOME)/.local
+MODULE_DESTINATION ?= $(PREFIX)/$(moduledir)
 
-all: module
 completions=$(wildcard share/bash-completion/completions/*.bash)
 generated_completions=$(subst src/,share/bash-completion/completions/,$(wildcard src/*))
+
+moduledir=share/modulefiles
+modulefile=$(moduledir)/completion-supplement-cmc
+
 
 all: install-deps
 
@@ -17,9 +20,7 @@ install: install-deps
 	for comp in $(completions) ; do install -vD -m 644 $${comp} $(DESTDIR)$(PREFIX)/$${comp} ; done
 	install -D -m 644 $(modulefile) $(DESTDIR)$(PREFIX)/share/modulefiles/completion-supplement-cmc
 
-.PHONY: $(modulefile)
-module:$(modulefile)
-$(modulefile):modulefile.in
+$(modulefile):$(modulefile).in
 	sed 's|@PREFIX@|$(realpath $(PREFIX))|g' $< >$@
 	sed -i 's|@COMPLETIONS@|$(shell echo "$(completions)" | sed 's+[^ ]*/_\([^ ]*\)\( \|$$\)+puts stderr \"- \1\" ; +g')|g' $@
 
@@ -32,5 +33,5 @@ link-dot-local:
 	PREFIX=$(HOME)/.local $(MAKE) install-dev
 
 clean:
-	rm -f share/modulefiles/*
 	rm -fv $(generated_completions)
+	rm -fv $(modulefile)
