@@ -17,8 +17,8 @@ share/bash-completion/completions/%: src/%/parser.py src/%/value-functions.bash
 	cat src/$*/value-functions.bash >>$@
 
 install: install-deps
-	for comp in $(completions) ; do install -vD -m 644 $${comp} $(DESTDIR)$(PREFIX)/$${comp} ; done
-	install -D -m 644 $(modulefile) $(DESTDIR)$(PREFIX)/share/modulefiles/completion-supplement-cmc
+	@for comp in $(completions) ; do install -vD -m 644 $${comp} $(DESTDIR)$(PREFIX)/$${comp} ; done
+	@install -vD -m 644 $(modulefile) $(DESTDIR)$(PREFIX)/share/modulefiles/completion-supplement-cmc
 
 $(modulefile):$(modulefile).in
 	sed 's|@PREFIX@|$(realpath $(PREFIX))|g' $< >$@
@@ -26,12 +26,12 @@ $(modulefile):$(modulefile).in
 
 install-dev: install-deps
 	mkdir -p $(DESTDIR)$(PREFIX)/share/bash-completion/completions $(DESTDIR)$(PREFIX)/share/modulefiles
-	for comp in $(completions) ; do ln -snfv $(PWD)/$${comp} $(DESTDIR)$(PREFIX)/$${comp} ; done
-	ln -snf  $(PWD)/$(modulefile) $(DESTDIR)$(PREFIX)/share/modulefiles/completion-supplement-cmc
+	@for comp in $(completions) ; do ln -snfv $(PWD)/$${comp} $(DESTDIR)$(PREFIX)/$${comp} ; done
+	@ln -snf  $(PWD)/$(modulefile) $(DESTDIR)$(PREFIX)/share/modulefiles/completion-supplement-cmc
 
 link-dot-local:
 	PREFIX=$(HOME)/.local $(MAKE) install-dev
 
 clean:
-	rm -fv $(generated_completions)
-	rm -fv $(modulefile)
+	@rm -fv $(generated_completions)
+	@rm -fv $(modulefile)
